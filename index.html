@@ -270,5 +270,53 @@ h1 {
 
 </div>
 
+<audio id="bgMusic" autoplay loop preload="auto">
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton">♫ MUSIC ON</button>
+
+<style>
+#musicButton {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 9999;
+  background: #17130a;
+  color: #d6b35c;
+  border: 1px solid #d6b35c;
+  border-radius: 30px;
+  padding: 12px 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+
+<script>
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicButton");
+
+music.volume = 0.35;
+
+function updateButton() {
+  btn.textContent = music.paused ? "♫ MUSIC OFF" : "♫ MUSIC ON";
+}
+
+music.play().then(updateButton).catch(() => {
+  updateButton();
+});
+
+btn.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+    } catch (e) {}
+  } else {
+    music.pause();
+  }
+  updateButton();
+});
+  </script>
+  
 </body>
 </html>
