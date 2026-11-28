@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -36,15 +37,25 @@ body {
   margin-bottom: 35px;
 }
 
+.profile-top {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
 .logo {
   width: 115px;
   height: 115px;
   border-radius: 50%;
   overflow: hidden;
-  margin: auto auto 20px;
+  margin: 0;
   border: 2px solid #d6ad55;
   box-shadow: 0 0 30px #d6ad5530;
   background: #191919;
+  flex-shrink: 0;
 }
 
 .logo img {
@@ -52,6 +63,31 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* MUSIC BUTTON */
+
+#musicButton {
+  position: absolute;
+  left: calc(50% + 72px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #17130a;
+  color: #d6b35c;
+  border: 1px solid #d6b35c;
+  border-radius: 30px;
+  padding: 10px 12px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#musicButton:active {
+  transform: translateY(-50%) scale(.94);
 }
 
 h1 {
@@ -165,6 +201,12 @@ h1 {
   .btn {
     padding: 15px;
   }
+
+  #musicButton {
+    left: calc(50% + 65px);
+    padding: 9px 10px;
+    font-size: 9px;
+  }
 }
 </style>
 </head>
@@ -176,8 +218,16 @@ h1 {
   <!-- PROFILE -->
   <header class="profile">
 
-    <div class="logo">
-  <img src="./profil.jpg" alt="Foto Profil DHORFITZ">
+    <div class="profile-top">
+
+      <div class="logo">
+        <img src="./profil.jpg" alt="Foto Profil DHORFITZ">
+      </div>
+
+      <button id="musicButton" type="button">
+        ♫ MUSIC OFF
+      </button>
+
     </div>
 
     <h1>DHORFITZ</h1>
@@ -197,10 +247,10 @@ h1 {
   <main class="menu">
 
     <!-- ORDER -->
-   <a class="btn"
-   href="https://dhorfitz-order.vercel.app/"
-   target="_blank"
-   rel="noopener">
+    <a class="btn"
+       href="https://dhorfitz-order.vercel.app/"
+       target="_blank"
+       rel="noopener">
 
       <div class="icon">🛍️</div>
 
@@ -270,57 +320,63 @@ h1 {
 
 </div>
 
+<!-- BACKGROUND MUSIC -->
 <audio id="bgMusic" autoplay loop preload="auto">
   <source src="./music.mp3" type="audio/mpeg">
 </audio>
 
-<button id="musicButton">♫ MUSIC ON</button>
-
-<style>
-
-#musicButton {
-  position: absolute;
-  top: 25px;
-  right: 20px;
-  z-index: 9999;
-  background: #17130a;
-  color: #d6b35c;
-  border: 1px solid #d6b35c;
-  border-radius: 30px;
-  padding: 9px 13px;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
-  
-</style>
-
 <script>
 const music = document.getElementById("bgMusic");
-const btn = document.getElementById("musicButton");
+const musicButton = document.getElementById("musicButton");
 
 music.volume = 0.35;
 
-function updateButton() {
-  btn.textContent = music.paused ? "♫ MUSIC OFF" : "♫ MUSIC ON";
+function updateMusicButton() {
+  musicButton.textContent = music.paused
+    ? "♫ MUSIC OFF"
+    : "♫ MUSIC ON";
 }
 
-music.play().then(updateButton).catch(() => {
-  updateButton();
-});
+// Coba putar otomatis ketika website dibuka
+async function startMusic() {
+  try {
+    await music.play();
+  } catch (error) {
+    // Browser mungkin memblokir autoplay.
+    // Pengunjung dapat menyalakannya melalui tombol.
+  }
 
-btn.addEventListener("click", async () => {
+  updateMusicButton();
+}
+
+// Tombol ON/OFF
+musicButton.addEventListener("click", async function() {
+
   if (music.paused) {
     try {
       await music.play();
-    } catch (e) {}
+    } catch (error) {
+      updateMusicButton();
+      return;
+    }
   } else {
     music.pause();
   }
-  updateButton();
+
+  updateMusicButton();
 });
-  </script>
-  
+
+// Perbarui tampilan saat status audio berubah
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+
+// Jalankan autoplay setelah halaman siap
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startMusic);
+} else {
+  startMusic();
+}
+</script>
+
 </body>
 </html>
