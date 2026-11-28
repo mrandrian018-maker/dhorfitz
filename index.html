@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+
+<title>DHORFITZ | Official</title>
+<meta name="description" content="Official Information Center DHORFITZ. Informasi order, promo dan layanan WhatsApp.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090909;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 35px 18px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+}
+
+/* PROFILE */
+
+.profile {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: auto auto 20px;
+  border: 2px solid #d6ad55;
+  box-shadow: 0 0 30px #d6ad5530;
+  background: #191919;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+h1 {
+  font-size: 31px;
+  letter-spacing: 5px;
+  color: #e6c47c;
+}
+
+.subtitle {
+  font-size: 10px;
+  color: #999;
+  letter-spacing: 4px;
+  margin-top: 10px;
+}
+
+.description {
+  font-size: 13px;
+  color: #aaa;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+/* MENU */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(110deg,#1c1c1c,#101010);
+  border: 1px solid #594426;
+  border-radius: 14px;
+  transition: .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  border-color: #e6c47c;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px #d6ad5515;
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #302719;
+  color: #e6c47c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+}
+
+.info strong {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.info small {
+  font-size: 11px;
+  color: #999;
+}
+
+.arrow {
+  color: #d6ad55;
+  font-size: 25px;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding-bottom: 15px;
+  color: #666;
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+.footer span {
+  color: #d6ad55;
+}
+
+/* MOBILE */
+
+@media(max-width:360px) {
+  h1 {
+    font-size: 26px;
+  }
+
+  .btn {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- PROFILE -->
+  <header class="profile">
+
+    <div class="logo">
+      <img
+        src="images/profil.jpg"
+        alt="Foto Profil DHORFITZ"
+        onerror="this.style.display='none';this.parentElement.innerHTML='<span style=&quot;color:#e6c47c;font-size:40px;font-weight:bold;display:grid;place-items:center;height:100%&quot;>D</span>';"
+      >
+    </div>
+
+    <h1>DHORFITZ</h1>
+
+    <div class="subtitle">
+      OFFICIAL INFORMATION
+    </div>
+
+    <p class="description">
+      Selamat datang di DHORFITZ!<br>
+      Silakan pilih menu informasi yang kamu butuhkan.
+    </p>
+
+  </header>
+
+  <!-- BUTTON MENU -->
+  <main class="menu">
+
+    <!-- ORDER -->
+    <a class="btn"
+       href="https://wa.me/628161844494?text=Halo%20DHORFITZ,%20saya%20bingung%20cara%20order."
+       target="_blank"
+       rel="noopener">
+
+      <div class="icon">🛍️</div>
+
+      <div class="info">
+        <strong>Bingung Cara Order?</strong>
+        <small>Pelajari cara melakukan pemesanan</small>
+      </div>
+
+      <div class="arrow">›</div>
+    </a>
+
+    <!-- PROMO -->
+    <a class="btn"
+       href="https://wa.me/628161844494?text=Halo%20DHORFITZ,%20saya%20ingin%20mengetahui%20info%20promo."
+       target="_blank"
+       rel="noopener">
+
+      <div class="icon">🏷️</div>
+
+      <div class="info">
+        <strong>Info Promo</strong>
+        <small>Tanyakan promo dan penawaran terbaru</small>
+      </div>
+
+      <div class="arrow">›</div>
+    </a>
+
+    <!-- CONTACT -->
+    <a class="btn"
+       href="https://wa.me/628161844494?text=Halo%20DHORFITZ,%20saya%20ingin%20menghubungi%20admin."
+       target="_blank"
+       rel="noopener">
+
+      <div class="icon">💬</div>
+
+      <div class="info">
+        <strong>Hubungi Admin</strong>
+        <small>Konsultasi dan bantuan langsung</small>
+      </div>
+
+      <div class="arrow">›</div>
+    </a>
+
+    <!-- TIKTOK -->
+    <a class="btn"
+       href="https://www.tiktok.com/@dhorfitz"
+       target="_blank"
+       rel="noopener">
+
+      <div class="icon">♪</div>
+
+      <div class="info">
+        <strong>TikTok Official</strong>
+        <small>@dhorfitz · Follow akun TikTok</small>
+      </div>
+
+      <div class="arrow">›</div>
+    </a>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2026 <span>DHORFITZ</span><br>
+    ALL RIGHTS RESERVED
+  </footer>
+
+</div>
+
+</body>
+</html>
